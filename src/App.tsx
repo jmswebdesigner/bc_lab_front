@@ -19,7 +19,7 @@ function App() {
     setLoading(true)
     setError('')
     try {
-      const res = await fetch('http://206.189.70.95:3001/v1/api/test')
+      const res = await fetch('/api/test')
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const json: TestResponse = await res.json()
       setBody(json.data.body)
