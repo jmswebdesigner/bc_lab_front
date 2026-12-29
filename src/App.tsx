@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { API_BASE_URL } from './config'
+import RwaPage from './components/RwaPage'
 
+type Page = 'users' | 'rwa'
 type View = 'login' | 'register' | 'app'
 
 interface User {
@@ -164,7 +166,7 @@ function Dashboard() {
   )
 }
 
-function App() {
+function UsersApp() {
   const [view, setView] = useState<View>('login')
 
   return (
@@ -181,6 +183,30 @@ function App() {
           <Dashboard />
         </>
       )}
+    </div>
+  )
+}
+
+function App() {
+  const [page, setPage] = useState<Page>('rwa')
+
+  return (
+    <div style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
+      <nav style={{ marginBottom: '1.5rem' }}>
+        <button
+          style={{ ...buttonStyle, fontWeight: page === 'rwa' ? 700 : 400 }}
+          onClick={() => setPage('rwa')}
+        >
+          RWA Drafts
+        </button>{' '}
+        <button
+          style={{ ...buttonStyle, fontWeight: page === 'users' ? 700 : 400 }}
+          onClick={() => setPage('users')}
+        >
+          Users
+        </button>
+      </nav>
+      {page === 'rwa' ? <RwaPage /> : <UsersApp />}
     </div>
   )
 }
