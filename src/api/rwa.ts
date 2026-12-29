@@ -1,4 +1,4 @@
-import { API_BASE_URL } from '../config'
+import { RWA_API_BASE_URL } from '../config'
 import type {
   AssetDetailResponse,
   AssetsListResponse,
@@ -34,7 +34,7 @@ async function parseError(res: Response): Promise<never> {
 }
 
 export async function createDraft(payload: DraftPayload): Promise<DraftResponse> {
-  const url = `${API_BASE_URL}/assets/draft`
+  const url = `${RWA_API_BASE_URL}/assets/draft`
 
   let res: Response
   if (payload.file) {
@@ -66,13 +66,13 @@ export async function createDraft(payload: DraftPayload): Promise<DraftResponse>
 }
 
 export async function listDrafts(): Promise<AssetsListResponse> {
-  const res = await fetch(`${API_BASE_URL}/assets?status=DRAFT`)
+  const res = await fetch(`${RWA_API_BASE_URL}/assets?status=DRAFT`)
   if (!res.ok) await parseError(res)
   return res.json() as Promise<AssetsListResponse>
 }
 
 export async function getAsset(assetCode: string): Promise<AssetDetailResponse> {
-  const res = await fetch(`${API_BASE_URL}/assets/${encodeURIComponent(assetCode)}`)
+  const res = await fetch(`${RWA_API_BASE_URL}/assets/${encodeURIComponent(assetCode)}`)
   if (!res.ok) await parseError(res)
   return res.json() as Promise<AssetDetailResponse>
 }
@@ -83,7 +83,7 @@ export async function ragQuery(
   topK?: number,
 ): Promise<RagQueryResponse> {
   const res = await fetch(
-    `${API_BASE_URL}/assets/${encodeURIComponent(assetCode)}/rag/query`,
+    `${RWA_API_BASE_URL}/assets/${encodeURIComponent(assetCode)}/rag/query`,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

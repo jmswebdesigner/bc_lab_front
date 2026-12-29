@@ -16,3 +16,13 @@ export const API_BASE_URL =
     : environment === 'local'
       ? 'http://localhost:3001/v1/api'
       : 'http://206.189.70.95:3001/v1/api')
+
+// RWA assets API lives at /api/* (without /v1) on the same host.
+// VITE_RWA_API_BASE_URL overrides it.
+export const RWA_API_BASE_URL =
+  import.meta.env.VITE_RWA_API_BASE_URL ||
+  (import.meta.env.PROD
+    ? '/api'
+    : environment === 'local'
+      ? 'http://localhost:3001/api'
+      : 'http://206.189.70.95:3001/api')
