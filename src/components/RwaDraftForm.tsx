@@ -83,17 +83,17 @@ interface FormState {
 }
 
 const initialForm: FormState = {
-  assetCode: '',
-  title: '',
-  description: '',
+  assetCode: 'EDIF-ALTAMIRA-01',
+  title: 'Torre Altamira — Local comercial 101',
+  description: 'Activo inmobiliario tokenizado de prueba. Local comercial en planta baja, 85 m², Ciudad de México.',
   assetType: 'REAL_ESTATE',
-  issuerWallet: '',
+  issuerWallet: '0x000000000000000000000000000000000000dEaD',
   recipientWallet: '',
   tokenStandard: 'ERC20',
-  symbol: '',
+  symbol: 'ALT',
   decimals: '18',
-  totalSupplyTarget: '',
-  documentText: '',
+  totalSupplyTarget: '1000000000000000000000',
+  documentText: 'AVALÚO DE PRUEBA\n\nInmueble: Local comercial 101, Torre Altamira.\nSuperficie: 85 m².\nValor estimado: 8,500,000 MXN.\nUbicación: Ciudad de México.\nFecha: 2026-12-29.\nEste documento es solo para fines de prueba del laboratorio de tokenización.',
   file: null,
 }
 
